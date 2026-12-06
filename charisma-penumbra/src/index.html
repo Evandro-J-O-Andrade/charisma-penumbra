@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Charisma · O Lobo da Penumbra</title>
+<style>%%CSS%%</style>
+</head>
+<body>
+<main>
+<header class="top"><div><p class="eyebrow">Freixo Baixo · Crônicas da Penumbra</p><h1>O Lobo <em>da Penumbra</em></h1></div><div class="buttons"><button id="audio" aria-pressed="false">Ativar som</button><button id="fullscreen" aria-pressed="false">Tela cheia</button><button id="choose-journey">Expedições</button><button id="help">Controles</button></div></header>
+<div class="layout">
+<section class="game" aria-label="Mapa de aventura">
+<div class="bar"><strong id="place">Freixo Baixo</strong><span id="field-health"></span><span id="character">Charisma · Nv. 1</span></div>
+<div class="viewport"><canvas width="1000" height="620" id="world" aria-label="Mapa e personagens" tabindex="0"></canvas>
+<div id="combo-caption" aria-live="polite"></div>
+<div id="hint" class="hint" aria-live="polite"></div>
+<div id="dialog" class="overlay" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="speaker"><strong id="speaker"></strong><p id="dialog-text"></p><button id="next">Continuar</button></div></div>
+<div id="festival" class="overlay" hidden><div class="dialog festival" role="dialog" aria-modal="true" aria-labelledby="festival-title">
+<h2 id="festival-title">Batalha dos Ecos</h2><p id="festival-cue" role="status"></p>
+<div class="beat-row"><button data-note="0"><kbd>1</kbd> Pulso</button><button data-note="1"><kbd>2</kbd> Voz</button><button data-note="2"><kbd>3</kbd> Acorde</button></div>
+<div class="buttons"><button id="festival-start">Começar rodada</button><button id="festival-exit">Voltar à praça</button></div>
+</div></div>
+</div>
+<div class="actions">
+<button data-action="interact"><kbd>E</kbd> Interagir</button>
+<button data-action="swing"><kbd>F</kbd> Ataque</button>
+<button data-action="guard"><kbd>Espaço</kbd> Guarda</button>
+<button data-action="spell"><kbd>C</kbd> Projétil</button>
+<button id="team-combo"><kbd>X</kbd> Coro dos Cinco</button>
+<button data-action="vision"><kbd>Q</kbd> Sabedoria</button>
+</div>
+<div class="touch" aria-label="Direcionais">
+<button data-direction="up" aria-label="Para cima">↑</button><button data-direction="left" aria-label="Para a esquerda">←</button><button data-direction="down" aria-label="Para baixo">↓</button><button data-direction="right" aria-label="Para a direita">→</button>
+</div>
+</section>
+<aside class="panel">
+<h2 id="leader">Charisma</h2><div class="journal"><h3>Formação</h3><p>Na floresta, R troca quem você controla. T seleciona o apoio e V pede sua magia. Cada integrante tem vida e energia próprias.</p><div class="buttons" id="roster"></div><div class="buttons"><button id="cycle-support"></button><button id="call-support">V · Pedir apoio</button></div><div id="elements" class="elements"></div><button id="signature">G · Uivo lunar</button></div>
+<label for="health">Vitalidade <span id="hp-value"></span></label><progress id="health"></progress>
+<label for="mana">Energia lunar <span id="mana-value"></span></label><progress id="mana"></progress>
+<section class="journal">
+<h3>Diário de missões</h3><p id="chapter"></p><p id="quest"></p><span id="side"></span><p id="music-quest"></p>
+</section>
+<section class="journal">
+<h3>Inventário</h3><p id="purse"></p><p id="inventory"></p><button id="potion"><kbd>H</kbd> Usar poção</button>
+</section>
+<section class="journal">
+<h3>Progresso</h3><p id="xp"></p><p id="notice" aria-live="polite"></p>
+<div class="buttons"><button id="save">Salvar</button><button id="reset">Nova partida</button></div>
+</section>
+</aside>
+</div>
+<dialog id="journey-menu" aria-labelledby="journey-title"></dialog>
+</main>
+<script>%%JS%%</script>
+</body>
+</html>

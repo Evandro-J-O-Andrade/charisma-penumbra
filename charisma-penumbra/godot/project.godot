@@ -1,0 +1,15 @@
+config_version=5
+
+[application]
+config/name="Charisma — O Juramento da Lua Velada"
+run/main_scene="res://mission.tscn"
+
+[display]
+window/size/viewport_width=1000
+window/size/viewport_height=600
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false

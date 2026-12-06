@@ -1,0 +1,9 @@
+#coop-arena {width:min(96vw,1000px);max-height:95dvh;overflow:auto;border:1px solid #687485;border-radius:14px;background:#181b2a;color:#f3edf5;padding:14px;margin:auto}
+#coop-arena::backdrop {background:#090c16df}
+.coop-header,.coop-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}.coop-header {justify-content:space-between}
+#coop-arena input {background:#101729;color:#fff;border:1px solid #737c92;padding:.5rem;border-radius:5px}
+#coop-arena [data-code] {max-width:8rem;text-transform:uppercase}
+#coop-arena canvas {width:100%;height:auto;max-height:56dvh;object-fit:contain;background:#18202d;margin:6px 0}
+#coop-arena [data-status] {min-height:1.5em;color:#f1d7aa}
+.coop-actions button {min-height:42px;min-width:50px;touch-action:none;user-select:none}
+.coop-actions button:nth-child(3){margin-left:auto}

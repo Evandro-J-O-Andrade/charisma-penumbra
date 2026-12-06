@@ -1,0 +1,46 @@
+const comboLyrics='Lua, lua, ilumina!';
+const chorusSeconds=SONG_SECONDS;
+const battleCues=CUE_TIMES;
+const vocalData='VOICE_DATA';
+let vocalBuffer, vocalTimer, vocalEpoch=0;
+const vocalSources=new Set(), lastVoice=new Map();
+function primeCombatVoices(){
+  if(!soundOn || !audioContext || !audioContext.decodeAudioData)return null;
+  if(!vocalBuffer){
+    const bytes=Uint8Array.from(atob(vocalData),ch=>ch.charCodeAt(0));
+    vocalBuffer=audioContext.decodeAudioData(bytes.buffer).catch(()=>{vocalBuffer=null;return null;});
+  }
+  return vocalBuffer;
+}
+function vocalCue(offset,length,volume){
+  const epoch=vocalEpoch;
+  primeCombatVoices()?.then(buffer=>{
+    if(!buffer || !soundOn || epoch!==vocalEpoch)return;
+    const node=audioContext.createBufferSource(), gain=audioContext.createGain();
+    node.buffer=buffer;gain.gain.value=volume;node.connect(gain);gain.connect(audioMaster);
+    vocalSources.add(node);node.onended=()=>{vocalSources.delete(node);node.disconnect();gain.disconnect();};
+    node.start(0,offset,length);
+  });
+}
+function stopCombatVoices(){
+  vocalEpoch++;for(const v of vocalSources)v.stop();lastVoice.clear();
+}
+function attackVoice(id,slot=9){
+  if(id==='danielle'){tone(79,.18,.065,'sine',0,5);tone(86,.24,.036,'triangle',.09);return;}
+  const cue=battleCues[id];
+  if(!cue||!soundOn||audioContext?.state!=='running')return;
+  const now=audioContext.currentTime;
+  if(now-(lastVoice.get(id)??-5)<.32)return;
+  lastVoice.set(id,now);vocalCue(cue[0],cue[1],.89);
+  const notes=[51,73,80,43,90,86,77,44,62];
+  const shapes=['sawtooth','sine','triangle','triangle','square','sine','triangle','sawtooth','sine'];
+  tone(notes[slot-1]??62,.19,.05,shapes[slot-1]??'sine',0,-3);
+}
+function playComboSong(){
+  const caption=document.getElementById('combo-caption');
+  if(caption){
+    clearTimeout(vocalTimer);caption.hidden=false;caption.textContent='♪ '+comboLyrics;
+    vocalTimer=setTimeout(()=>{caption.textContent='';caption.hidden=true;},chorusSeconds*1000);
+  }
+  vocalCue(0,chorusSeconds,.96);
+}

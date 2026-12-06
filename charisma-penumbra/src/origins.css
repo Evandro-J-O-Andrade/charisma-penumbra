@@ -1,0 +1,14 @@
+#journey-menu{box-sizing:border-box;width:min(660px,95vw);max-height:94dvh;overflow:auto;border:1px solid #88738d;border-radius:16px;padding:clamp(14px,2.5vw,26px);background:linear-gradient(145deg,#27243a,#171323 70%);color:#fff3e8;box-shadow:0 20px 70px #050610ad}
+#journey-menu::backdrop{background:#0c0917d9}
+#journey-menu h2{font:normal clamp(24px,3vw,34px) Georgia,serif;margin-bottom:10px}
+#journey-menu h3{font:normal 21px Georgia,serif;margin:12px 0 3px}
+#journey-menu p{color:#dbccdd;line-height:1.45;font-size:14px}
+#journey-modes,.journey-buttons{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+#journey-menu button[aria-pressed=true],#play-origin,#scene-next{border-color:#ecc399;color:#fff0d6;background:#46303f}
+#journey-cast{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:12px 0}
+#journey-cast button{padding:4px 1px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;line-height:1.3;background:linear-gradient(transparent,#221c29);border-top:2px solid var(--hero-color)}
+#journey-cast canvas{width:100%;max-height:82px;object-fit:contain}
+#journey-cast small{font-size:9px}#journey-cast button:disabled{opacity:.53}
+#chapter-screen{width:100%;border-radius:7px;margin-bottom:13px}
+@media(max-width:490px){#journey-cast{grid-template-columns:repeat(3,1fr)}#journey-cast canvas{max-height:58px}}
+@media(max-height:450px) and (orientation:landscape){#journey-menu{padding:10px 16px}#journey-cast{margin:5px 0}#journey-cast canvas{max-height:48px}#journey-menu h2{font-size:22px;margin:2px}#chapter-screen{max-height:36dvh;object-fit:cover}}
